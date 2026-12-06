@@ -1,0 +1,28 @@
+# morellusion.github.io: the crawl rules for every site under it (a project site's own robots.txt is never read).
+# The players are minors: their names are only in JSON files the pages load, never in the HTML, and those files are
+# kept out of search engines here (GitHub Pages cannot send an X-Robots-Tag header).
+
+User-agent: *
+Disallow: /lqhf-dashboard/data/
+Disallow: /*/people.json
+Disallow: /*/version.json
+
+# No AI training (the pages already say noai)
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: anthropic-ai
+User-agent: ClaudeBot
+User-agent: PerplexityBot
+User-agent: Bytespider
+User-agent: Applebot-Extended
+User-agent: meta-externalagent
+Disallow: /
+
+Sitemap: https://morellusion.github.io/lqhf-dashboard/sitemap.xml
+Sitemap: https://morellusion.github.io/laval-tournament/sitemap.xml
+Sitemap: https://morellusion.github.io/caroline-ouellette/sitemap.xml
+Sitemap: https://morellusion.github.io/tournoi-husky/sitemap.xml
+Sitemap: https://morellusion.github.io/tournoi-laurentides/sitemap.xml
+Sitemap: https://morellusion.github.io/tournoi-gatineau/sitemap.xml
