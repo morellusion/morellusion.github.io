@@ -26,3 +26,5 @@ Sitemap: https://morellusion.github.io/caroline-ouellette/sitemap.xml
 Sitemap: https://morellusion.github.io/tournoi-husky/sitemap.xml
 Sitemap: https://morellusion.github.io/tournoi-laurentides/sitemap.xml
 Sitemap: https://morellusion.github.io/tournoi-gatineau/sitemap.xml
+Sitemap: https://morellusion.github.io/tournoi-quebec/sitemap.xml
+Sitemap: https://morellusion.github.io/tournoi-richelieu/sitemap.xml
