@@ -1,11 +1,12 @@
 # morellusion.github.io: the crawl rules for every site under it (a project site's own robots.txt is never read).
-# The players are minors: their names are only in JSON files the pages load, never in the HTML, and those files are
-# kept out of search engines here (GitHub Pages cannot send an X-Robots-Tag header).
+# The players are minors: their names are only in JSON files the pages load (data/, people.json, alerts.json), never in
+# the HTML, and those files are kept out of search engines here (GitHub Pages cannot send an X-Robots-Tag header).
 
 User-agent: *
 Disallow: /lqhf-dashboard/data/
 Disallow: /*/people.json
 Disallow: /*/version.json
+Disallow: /*/alerts.json
 
 # No AI training (the pages already say noai)
 User-agent: GPTBot
