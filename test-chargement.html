@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- A test page (not for search engines): the dashboard's loading screen, as template.html draws it (same CSS and
+     badge), with a load as long as wanted. The badge shows only past 0.8 s. -->
+<meta name="robots" content="noindex, nofollow">
+<title>Test de chargement</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800&family=Barlow:wght@400;600&display=swap">
+<style>
+:root{--bg:#f2f4f9;--ink:#141233;--muted:#5a5f7d;--line:#d9dcea;--accent:#1c6a9e;--navy:#201943;--surface:#fff;
+  --display:'Barlow Condensed','Arial Narrow',sans-serif;--body:'Barlow',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0a1c;--ink:#eceaf7;--muted:#a3a1c2;--line:#2b2950;--accent:#72c3ef;--surface:#15142c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--body)}
+.mast{background:var(--navy);color:#fff;border-bottom:6px solid #3e98ca}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.mast .wrap{display:flex;align-items:center;gap:14px;padding-block:14px}
+.mast img{height:54px;width:auto}
+.mast b{font:800 italic 26px/1 var(--display);text-transform:uppercase}
+.mast small{display:block;font:700 12px var(--display);letter-spacing:.08em;text-transform:uppercase;color:#9fd3f2}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 0}
+.ctl span{color:var(--muted);font-size:14px;margin-right:4px}
+.ctl button{font:700 15px var(--display);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:9px 14px;cursor:pointer}
+.ctl button:hover,.ctl button:focus-visible{border-color:var(--accent)}
+.note{color:var(--muted);font-size:14px;margin:10px 0 0}
+#app{min-height:420px}
+.done{padding:72px 0;text-align:center;font:700 22px var(--display);text-transform:uppercase;color:var(--accent)}
+/* the loading screen, copied from lqhf-dashboard/template.html */
+.boot{display:flex;flex-direction:column;align-items:center;gap:14px;padding:72px 0;color:var(--muted);font-size:15px}
+.boot i{width:36px;height:36px;border-radius:50%;border:3.5px solid var(--line,#d9dcea);border-top-color:var(--accent);animation:bootspin .8s linear infinite}
+@keyframes bootspin{to{transform:rotate(360deg)}}
+.boot img{width:132px;height:auto;opacity:0;animation:bootin .5s ease .8s forwards}
+@keyframes bootin{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.boot i{animation-duration:2.4s}.boot img{animation:bootin .01s linear .8s forwards}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap"><img src="https://morellusion.github.io/lqhf-dashboard/logos/lqhf.png" alt=""><div><small>Test de l’écran de chargement</small><b>Saison 2026-2027</b></div></div></header>
+<div class="wrap">
+  <div class="ctl"><span>Simuler un chargement de :</span>
+    <button type="button" data-s="0.5">0,5 s</button>
+    <button type="button" data-s="1.5">1,5 s</button>
+    <button type="button" data-s="3">3 s</button>
+    <button type="button" data-s="8">8 s</button>
+    <button type="button" data-s="0">Infini</button>
+  </div>
+  <p class="note">Le logo n’apparaît que si le chargement dépasse 0,8 s : avec 0,5 s, on ne voit que le spinner. « Infini » garde l’écran affiché ; touche un autre bouton pour recommencer.</p>
+  <main id="app"></main>
+</div>
+<script>
+const app=document.getElementById('app');let tm=0;
+function run(s){
+  clearTimeout(tm);
+  app.innerHTML='<div class="boot" role="status"><img src="https://morellusion.github.io/lqhf-dashboard/logos/lqhf.png" alt="" width="132" height="130"><i></i>Chargement…</div>';
+  if(s>0)tm=setTimeout(()=>{app.innerHTML='<div class="done">Chargé en '+String(s).replace('.',',')+' s</div>'},s*1000);
+}
+document.querySelector('.ctl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)run(+b.dataset.s)});
+run(3);
+</script>
+</body>
+</html>
