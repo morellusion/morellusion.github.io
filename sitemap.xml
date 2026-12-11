@@ -1,2 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://morellusion.github.io/</loc></url></urlset>
+<!-- Every site under morellusion.github.io: this page (sitemap-home.xml) and each site's own sitemap, written by its build
+     in hockey-data with the date its page last changed. A new site: add its line here. -->
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<sitemap><loc>https://morellusion.github.io/sitemap-home.xml</loc></sitemap>
+<sitemap><loc>https://morellusion.github.io/lqhf-dashboard/sitemap.xml</loc></sitemap>
+<sitemap><loc>https://morellusion.github.io/laval-tournament/sitemap.xml</loc></sitemap>
+<sitemap><loc>https://morellusion.github.io/caroline-ouellette/sitemap.xml</loc></sitemap>
+<sitemap><loc>https://morellusion.github.io/tournoi-husky/sitemap.xml</loc></sitemap>
+<sitemap><loc>https://morellusion.github.io/tournoi-laurentides/sitemap.xml</loc></sitemap>
+<sitemap><loc>https://morellusion.github.io/tournoi-gatineau/sitemap.xml</loc></sitemap>
+<sitemap><loc>https://morellusion.github.io/tournoi-quebec/sitemap.xml</loc></sitemap>
+<sitemap><loc>https://morellusion.github.io/tournoi-richelieu/sitemap.xml</loc></sitemap>
+</sitemapindex>

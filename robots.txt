@@ -21,12 +21,5 @@ User-agent: Applebot-Extended
 User-agent: meta-externalagent
 Disallow: /
 
+# The index of every sitemap (this page and each site)
 Sitemap: https://morellusion.github.io/sitemap.xml
-Sitemap: https://morellusion.github.io/lqhf-dashboard/sitemap.xml
-Sitemap: https://morellusion.github.io/laval-tournament/sitemap.xml
-Sitemap: https://morellusion.github.io/caroline-ouellette/sitemap.xml
-Sitemap: https://morellusion.github.io/tournoi-husky/sitemap.xml
-Sitemap: https://morellusion.github.io/tournoi-laurentides/sitemap.xml
-Sitemap: https://morellusion.github.io/tournoi-gatineau/sitemap.xml
-Sitemap: https://morellusion.github.io/tournoi-quebec/sitemap.xml
-Sitemap: https://morellusion.github.io/tournoi-richelieu/sitemap.xml
