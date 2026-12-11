@@ -7,8 +7,8 @@
      badge), with a load as long as wanted. The badge shows only past 0.8 s. -->
 <meta name="robots" content="noindex, nofollow">
 <title>Test de chargement</title>
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="preload" as="image" href="https://morellusion.github.io/lqhf-dashboard/logos/lqhf.png">
+<link rel="icon" href="/favicon.ico?v=f81288e7" sizes="48x48">
+<link rel="preload" as="image" href="https://morellusion.github.io/lqhf-dashboard/logos/lqhf.png?v=93ab10b6">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800&family=Barlow:wght@400;600&display=swap">
 <style>
 :root{--bg:#f2f4f9;--ink:#141233;--muted:#5a5f7d;--line:#d9dcea;--accent:#1c6a9e;--navy:#201943;--surface:#fff;
@@ -44,7 +44,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--body)}
 </style>
 </head>
 <body>
-<header class="mast"><div class="wrap"><img src="https://morellusion.github.io/lqhf-dashboard/logos/lqhf.png" alt=""><div><small>Test de l’écran de chargement</small><b>Saison 2026-2027</b></div></div></header>
+<header class="mast"><div class="wrap"><img src="https://morellusion.github.io/lqhf-dashboard/logos/lqhf.png?v=93ab10b6" alt=""><div><small>Test de l’écran de chargement</small><b>Saison 2026-2027</b></div></div></header>
 <div class="wrap">
   <div class="ctl"><span>Simuler un chargement de :</span>
     <button type="button" data-s="0.5">0,5 s</button>
@@ -60,7 +60,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--body)}
 const app=document.getElementById('app');let tm=0;
 function run(s){
   clearTimeout(tm);
-  app.innerHTML='<div class="boot" role="status"><span class="bl"><img src="https://morellusion.github.io/lqhf-dashboard/logos/lqhf.png" alt="" width="132" height="130"></span>Chargement…</div>';
+  app.innerHTML='<div class="boot" role="status"><span class="bl"><img src="https://morellusion.github.io/lqhf-dashboard/logos/lqhf.png?v=93ab10b6" alt="" width="132" height="130"></span>Chargement…</div>';
   if(s>0)tm=setTimeout(()=>{app.innerHTML='<div class="done">Chargé en '+String(s).replace('.',',')+' s</div>'},s*1000);
 }
 document.querySelector('.ctl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)run(+b.dataset.s)});
