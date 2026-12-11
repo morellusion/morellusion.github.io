@@ -32,9 +32,16 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--body)}
 .boot{display:flex;flex-direction:column;align-items:center;gap:14px;padding:72px 0;color:var(--muted);font-size:15px}
 .boot i{width:36px;height:36px;border-radius:50%;border:3.5px solid var(--line,#d9dcea);border-top-color:var(--accent);animation:bootspin .8s linear infinite}
 @keyframes bootspin{to{transform:rotate(360deg)}}
-.boot img{width:132px;height:auto;opacity:0;animation:bootin .5s ease .8s forwards}
+/* a long load (over 0.8 s): the small spinner, in the middle, gives way to the site's badge with a ring spinning
+   around it (the badge is round: a circle that fills its image) */
+.boot .bl{position:relative;width:132px;height:130px;display:grid;place-items:center;margin:9px 0}
+.boot .bl i{animation:bootspin .8s linear infinite,bootout .25s linear .8s forwards}
+.boot .bl::before{content:"";position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;box-sizing:border-box;border-radius:50%;border:3.5px solid var(--line,#d9dcea);border-top-color:var(--accent);opacity:0;animation:bootspin 1.1s linear infinite,bootfade .5s ease .8s forwards}
+@keyframes bootout{to{opacity:0}}
+@keyframes bootfade{to{opacity:1}}
+.boot .bl img{position:absolute;inset:0;width:132px;height:130px;opacity:0;animation:bootin .5s ease .8s forwards}
 @keyframes bootin{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.boot i{animation-duration:2.4s}.boot img{animation:bootin .01s linear .8s forwards}}
+@media (prefers-reduced-motion:reduce){.boot i,.boot .bl::before{animation-duration:2.4s}.boot .bl img{animation:bootin .01s linear .8s forwards}}
 </style>
 </head>
 <body>
@@ -47,14 +54,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--body)}
     <button type="button" data-s="8">8 s</button>
     <button type="button" data-s="0">Infini</button>
   </div>
-  <p class="note">Le logo n’apparaît que si le chargement dépasse 0,8 s : avec 0,5 s, on ne voit que le spinner. « Infini » garde l’écran affiché ; touche un autre bouton pour recommencer.</p>
+  <p class="note">Le logo et l’anneau qui tourne autour n’apparaissent que si le chargement dépasse 0,8 s : avec 0,5 s, on ne voit que le petit spinner. « Infini » garde l’écran affiché ; touche un autre bouton pour recommencer.</p>
   <main id="app"></main>
 </div>
 <script>
 const app=document.getElementById('app');let tm=0;
 function run(s){
   clearTimeout(tm);
-  app.innerHTML='<div class="boot" role="status"><img src="https://morellusion.github.io/lqhf-dashboard/logos/lqhf.png" alt="" width="132" height="130"><i></i>Chargement…</div>';
+  app.innerHTML='<div class="boot" role="status"><span class="bl"><img src="https://morellusion.github.io/lqhf-dashboard/logos/lqhf.png" alt="" width="132" height="130"><i></i></span>Chargement…</div>';
   if(s>0)tm=setTimeout(()=>{app.innerHTML='<div class="done">Chargé en '+String(s).replace('.',',')+' s</div>'},s*1000);
 }
 document.querySelector('.ctl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)run(+b.dataset.s)});
