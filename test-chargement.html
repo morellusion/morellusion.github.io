@@ -8,6 +8,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Test de chargement</title>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="preload" as="image" href="https://morellusion.github.io/lqhf-dashboard/logos/lqhf.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800&family=Barlow:wght@400;600&display=swap">
 <style>
 :root{--bg:#f2f4f9;--ink:#141233;--muted:#5a5f7d;--line:#d9dcea;--accent:#1c6a9e;--navy:#201943;--surface:#fff;
@@ -29,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--body)}
 #app{min-height:420px}
 .done{padding:72px 0;text-align:center;font:700 22px var(--display);text-transform:uppercase;color:var(--accent)}
 /* the loading screen, copied from lqhf-dashboard/template.html */
-.boot{display:flex;flex-direction:column;align-items:center;gap:14px;padding:72px 0;color:var(--muted);font-size:15px;opacity:0;animation:bootin .5s ease .8s forwards}
+.boot{display:flex;flex-direction:column;align-items:center;gap:14px;padding:72px 0;color:var(--muted);font-size:15px;opacity:0;animation:bootin .8s ease-out .8s forwards}
 @keyframes bootspin{to{transform:rotate(360deg)}}
 /* loading: nothing for the first 0.8 s (a quick load shows nothing), then the site's badge fades in with a ring spinning
    around it (the badge is round: a circle that fills its image) */
@@ -38,7 +39,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--body)}
 .boot .bl img{position:absolute;inset:0;width:132px;height:130px}
 @keyframes bootin{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
 @keyframes bootfade{to{opacity:1}}
-@media (prefers-reduced-motion:reduce){.boot{animation:bootfade .01s linear .8s forwards}.boot .bl::before{animation-duration:2.4s}}
+/* less motion: the same fade, without the zoom */
+@media (prefers-reduced-motion:reduce){.boot{animation:bootfade .8s ease-out .8s forwards}.boot .bl::before{animation-duration:2.4s}}
 </style>
 </head>
 <body>
